@@ -95,6 +95,11 @@ describe('incidents', () => {
     const result = await authorized(app.get('/api/incidents?page=2'), token).expect(200);
     expect(result.body.items.map(item => item.title)).toEqual(['Incident 1', 'Incident 0']);
     expect(result.body.total).toBe(12);
+    const filtered = await authorized(app.get('/api/incidents?page=2&search=Incident%2011'), token).expect(200);
+    expect(filtered.body.page).toBe(1);
+    expect(filtered.body.items.map(item => item.title)).toEqual(['Incident 11']);
+    const empty = await authorized(app.get('/api/incidents?page=3&status=Resolved'), token).expect(200);
+    expect(empty.body).toEqual({ items: [], total: 0, page: 1, pageSize: 10 });
     await authorized(app.post('/api/incidents'), token).type('json').send('{bad').expect(400, { message: 'Malformed JSON.' });
   });
 });

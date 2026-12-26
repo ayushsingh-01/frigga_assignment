@@ -99,6 +99,12 @@ try {
   if (process.argv.includes('--screenshots')) {
     await page.screenshot({ path: 'screenshots/mobile.png', fullPage: true, animations: 'disabled' });
   }
+  await page.getByRole('button', { name: 'Incidents', exact: true }).click();
+  await page.getByText('3 incidents', { exact: true }).waitFor();
+  const results = page.getByRole('region', { name: 'Incident results' });
+  await results.focus();
+  assert.equal(await results.evaluate(element => element === document.activeElement && element.scrollWidth > element.clientWidth), true);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.deepEqual(errors, []);
   console.log('Browser workflow passed on desktop and mobile.');
 } finally {

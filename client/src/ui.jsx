@@ -101,14 +101,15 @@ export function Analytics({ stats }) {
 export function Register({ data, busy, open, onPage }) {
   if (!data) return <p className="empty">{busy ? 'Loading incidents…' : 'Incident data unavailable.'}</p>;
   return <>
-    <div className="table-scroll" aria-busy={busy}><table><thead><tr>
+    <div className="table-scroll" role="region" aria-label="Incident results" tabIndex={0} aria-busy={busy}><table><thead><tr>
       <th scope="col">Incident</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Reported</th>
     </tr></thead><tbody>{data.items.map(item => <tr key={item._id}>
       <td><button className="incident-link" onClick={() => open(item._id)}>{item.title}</button><small>{item.category}</small></td>
       <td><Badge value={item.severity} /></td><td><Badge value={item.status} /></td><td>{date(item.createdAt)}</td>
     </tr>)}</tbody></table></div>
     {!data.items.length && <p className="empty">No incidents match this view.</p>}
-    {onPage && <div className="pagination"><span>{data.total} {data.total === 1 ? 'incident' : 'incidents'}</span><div className="actions">
+    {onPage && <div className="pagination"><div><span>{data.total} {data.total === 1 ? 'incident' : 'incidents'}</span>
+      {data.total > data.pageSize && <small>Page {data.page} of {Math.ceil(data.total / data.pageSize)}</small>}</div><div className="actions">
       <button className="secondary" disabled={busy || data.page <= 1} onClick={() => onPage(data.page - 1)}>Previous</button>
       <button className="secondary" disabled={busy || data.page * data.pageSize >= data.total} onClick={() => onPage(data.page + 1)}>Next</button>
     </div></div>}

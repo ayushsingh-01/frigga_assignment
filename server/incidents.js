@@ -24,17 +24,17 @@ const filters = z.object({
 export const incidents = Router();
 
 incidents.get('/', async (req, res) => {
-  const { search, page, ...selected } = filters.parse(req.query);
+  const { search, page: requestedPage, ...selected } = filters.parse(req.query);
   const query = { owner: req.userId, ...selected };
   if (search) {
     const pattern = new RegExp(search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
     query.$or = [{ title: pattern }, { description: pattern }];
   }
   const pageSize = 10;
-  const [items, total] = await Promise.all([
-    Incident.find(query).sort({ createdAt: -1, _id: -1 }).skip((page - 1) * pageSize).limit(pageSize).lean(),
-    Incident.countDocuments(query),
-  ]);
+  const total = await Incident.countDocuments(query);
+  const page = Math.min(requestedPage, Math.max(1, Math.ceil(total / pageSize)));
+  const items = await Incident.find(query).sort({ createdAt: -1, _id: -1 })
+    .skip((page - 1) * pageSize).limit(pageSize).lean();
   res.json({ items, total, page, pageSize });
 });
 

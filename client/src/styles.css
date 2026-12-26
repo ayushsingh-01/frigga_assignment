@@ -59,6 +59,7 @@ nav button[aria-current],nav button:hover{background:#21453a;color:#eaf9ef}
 .search svg{position:absolute;top:12px;left:10px;color:#5d7169}
 .search input{padding-left:34px}
 .table-scroll{overflow:auto}
+.table-scroll:focus-visible{outline:2px solid #5ebda2;outline-offset:-2px}
 table{border-collapse:collapse;width:100%;min-width:520px;text-align:left;font-size:.83rem}
 th,td{padding:11px 17px;border-bottom:1px solid #e9efec}
 th{background:#f6f9f7;color:#4f685e;font-size:.75rem}

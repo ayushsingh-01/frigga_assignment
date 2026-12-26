@@ -103,7 +103,10 @@ function Workspace({ session, updateSession }) {
         const result = await request('/incidents?' + query, { signal: controller.signal });
         if (!controller.signal.aborted) setData(result);
       } catch (failure) {
-        if (!controller.signal.aborted) setListError(failure.message);
+        if (!controller.signal.aborted) {
+          setData(null);
+          setListError(failure.message);
+        }
       } finally {
         if (!controller.signal.aborted) setLoading(false);
       }
@@ -141,9 +144,6 @@ function Workspace({ session, updateSession }) {
       setItem((await request('/incidents' + suffix, { method, body })) ?? null);
       setNotice(message);
       show(next);
-      if (method === 'DELETE' && data?.items.length === 1 && filters.page > 1) {
-        setFilters(previous => ({ ...previous, page: previous.page - 1 }));
-      }
       setRevision(previous => previous + 1);
     });
   }
