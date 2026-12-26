@@ -82,7 +82,9 @@ To regenerate the screenshots, build the app and run `node tests/browser.js --sc
 
 ## Code0 development experience
 
-The Code0 VS Code extension was confirmed installed. The required 3–5 hands-on Code0 activities and their evidence are pending. No Code0 prompts, suggestions, or outcomes have been recorded.
+Code-Zero was installed in VS Code and used to request a detailed explanation of the IncidentHub code. With Copilot as the provider and Default as the model, the chat still displayed “Code-Zero is working” after 17 minutes and 17 seconds. See [issue #1](https://github.com/ayushsingh-01/frigga_assignment/issues/1) for the observed settings and behavior.
+
+The attempt returned no visible response to verify. The assessment's 3–5 completed Code-Zero activities remain pending.
 
 ## Known limitations
 
