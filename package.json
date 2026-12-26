@@ -1,0 +1,39 @@
+{
+  "name": "incidenthub",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k \"npm:server\" \"npm:client\"",
+    "server": "node --watch --env-file-if-exists=.env server/server.js",
+    "client": "vite --config client/vite.config.js",
+    "build": "npm run client -- build",
+    "start": "node --env-file-if-exists=.env server/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.0",
+    "zod": "^4.1.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "lucide-react": "^0.562.0",
+    "recharts": "^3.6.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "express-rate-limit": "^8.2.0"
+  },
+  "devDependencies": {
+    "vite": "^7.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.0",
+    "vitest": "^4.0.0",
+    "supertest": "^7.1.0",
+    "mongodb-memory-server": "^10.3.0",
+    "playwright": "^1.57.0"
+  }
+}
